@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#eef3f3;--card:#fff;--ink:#0c1a1b;--ink2:#46585a;--line:#cfdbdc;--teal:#0b6e73;--tealink:#fff;--teal2:#dcefef;--red:#c4161c;--redbg:#fde6e6;--amber:#a35200;--amberbg:#ffefd6;--green:#1c7a3a;--band:rgba(28,122,58,.11);--grid:#e2eaea;--s1:#0b6e73;--s2:#6a2fb0;--s2bg:#efe6fb;--s1bg:#dcefef;--shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.05)}
-@media (prefers-color-scheme:dark){:root{--bg:#0a1112;--card:#141f21;--ink:#eaf3f3;--ink2:#a2b6b8;--line:#2a3b3d;--teal:#36b3b8;--tealink:#04231f;--teal2:#123234;--red:#ff6b6b;--redbg:#3b1517;--amber:#ffb347;--amberbg:#3a2a10;--green:#62d68c;--band:rgba(98,214,140,.13);--grid:#213133;--s1:#36b3b8;--s2:#b78cf2;--s2bg:#2a1d3d;--s1bg:#123234;--shadow:none}}
+:root{--bg:#eef3f3;--card:#fff;--ink:#0c1a1b;--ink2:#46585a;--line:#cfdbdc;--teal:#0b6e73;--tealink:#fff;--teal2:#dcefef;--red:#c4161c;--redbg:#fde6e6;--amber:#a35200;--amberbg:#ffefd6;--green:#1c7a3a;--band:rgba(28,122,58,.11);--grid:#e2eaea;--s1:#0b6e73;--s2:#6a2fb0;--s2bg:#efe6fb;--s1bg:#dcefef;--info:#2b4f8a;--infobg:#e3ebf8;--shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1112;--card:#141f21;--ink:#eaf3f3;--ink2:#a2b6b8;--line:#2a3b3d;--teal:#36b3b8;--tealink:#04231f;--teal2:#123234;--red:#ff6b6b;--redbg:#3b1517;--amber:#ffb347;--amberbg:#3a2a10;--green:#62d68c;--band:rgba(98,214,140,.13);--grid:#213133;--s1:#36b3b8;--s2:#b78cf2;--s2bg:#2a1d3d;--s1bg:#123234;--info:#a9c3f0;--infobg:#1b2842;--shadow:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.35;font-variant-numeric:tabular-nums}
@@ -171,6 +171,33 @@ footer{text-align:center;color:var(--ink2);font-size:12px;padding:16px 0 6px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 80px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 pre.manual{white-space:pre-wrap;word-break:break-all}
+/* gestational age */
+.garow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.gachip,.tagchip,.hintchip{display:inline-flex;align-items:center;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;line-height:1.35}
+.gachip{background:var(--teal2);color:var(--ink)}
+.gachip.np,.gachip.unk{background:transparent;border:1px solid var(--line);color:var(--ink2)}
+.tagchip{background:var(--infobg);color:var(--info)}
+.hintchip{border:1px dashed var(--teal);color:var(--teal);background:transparent}
+button.hintchip{min-height:34px;padding:3px 12px}
+.edc{font-size:14px;color:var(--ink2);font-weight:600}
+.hidnote{font-size:13px;color:var(--ink2);margin-top:8px}
+label.switch{display:flex;align-items:center;gap:12px;font-size:17px;color:var(--ink);min-height:44px;cursor:pointer;margin:0;position:relative}
+label.switch input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
+.sw{width:51px;height:31px;border-radius:16px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+label.switch input:checked+.sw{background:var(--teal)}
+label.switch input:checked+.sw::after{transform:translateX(20px)}
+label.switch input:focus-visible+.sw{outline:2px solid var(--teal);outline-offset:2px}
+.segr{display:flex;gap:6px}
+label.segopt{flex:1;margin:0;position:relative;color:var(--ink)}
+.segopt input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
+.segopt span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:650;font-size:15px}
+.segopt input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--tealink)}
+.segopt input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+.gaprev{font-size:14px;font-weight:650;margin-top:5px;color:var(--ink)}
+.gaprev.err{color:var(--red)}
+.gaprev.muted{color:var(--ink2);font-weight:500}
+.dating{border-left:3px solid var(--teal2);padding-left:10px;margin:0 0 12px}
 @media (orientation:landscape) and (max-height:500px){
  .top{min-height:44px;margin-bottom:4px}
  .stage.big{font-size:17px;padding:6px 12px}
@@ -202,6 +229,38 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 
+/* GACORE-BEGIN */
+// Gestational age core. Pure functions; whole calendar days via Date.UTC, so the device timezone never changes results.
+// Dates are 'YYYY-MM-DD' strings; "today" may be a 'YYYY-MM-DD' string, a day number, a Date or a ms timestamp (local calendar date).
+const GA_CUTOFF_DAYS=168, GA_TERM_DAYS=280, GA_PRETERM_DAYS=259, GA_LMP_MAX_DAYS=315, GA_USG_MIN_DAYS=-42, GA_USG_MAX_DAYS=308;
+const GA_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function gaParse(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s==null?'':s).trim());if(!m)return null;
+ const y=+m[1],mo=+m[2],d=+m[3];const t=Date.UTC(y,mo-1,d);const x=new Date(t);
+ if(x.getUTCFullYear()!==y||x.getUTCMonth()!==mo-1||x.getUTCDate()!==d)return null;return Math.round(t/86400000);}
+function gaStr(n){const x=new Date(n*86400000);const p=v=>String(v).padStart(2,'0');return x.getUTCFullYear()+'-'+p(x.getUTCMonth()+1)+'-'+p(x.getUTCDate());}
+function gaToday(now){const d=now instanceof Date?now:new Date(now==null?Date.now():now);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);}
+function gaDayOf(v){if(typeof v==='string')return gaParse(v);if(typeof v==='number'&&Math.abs(v)<1e7)return Math.round(v);return gaToday(v);}
+function gaEdcFromLmp(lmp){const n=gaParse(lmp);return n==null?null:gaStr(n+GA_TERM_DAYS);}
+function gaDays(dating,today){if(!dating)return null;const t=gaDayOf(today);if(t==null)return null;
+ if(dating.method==='usg'){const e=gaParse(dating.edc);return e==null?null:GA_TERM_DAYS-(e-t);}
+ const l=gaParse(dating.lmp);return l==null?null:t-l;}
+function gaEdc(dating){if(!dating)return null;if(dating.method==='usg')return gaParse(dating.edc)==null?null:gaStr(gaParse(dating.edc));return gaEdcFromLmp(dating.lmp);}
+function gaFmt(days){if(days==null||!isFinite(days))return '';if(days<0)return '<0 wks';return Math.floor(days/7)+'+'+(days%7)+' wks';}
+function gaFmtDate(s){const n=gaParse(s);if(n==null)return '';const x=new Date(n*86400000);return x.getUTCDate()+' '+GA_MON[x.getUTCMonth()]+' '+x.getUTCFullYear();}
+function gaValidate(method,s,today){const t=gaDayOf(today);const n=gaParse(s);
+ if(method==='usg'){if(n==null)return 'Enter a valid EDC date.';const d=n-t;
+  if(d<GA_USG_MIN_DAYS)return 'EDC is more than 6 weeks ago. Check the date.';
+  if(d>GA_USG_MAX_DAYS)return 'EDC is more than 44 weeks ahead. Check the date.';return '';}
+ if(n==null)return 'Enter a valid LMP date.';if(n>t)return 'LMP cannot be in the future.';
+ if(t-n>GA_LMP_MAX_DAYS)return 'LMP is more than 45 weeks ago. Check the date.';return '';}
+function gaTag(days){if(days==null)return '';if(days<GA_PRETERM_DAYS)return days>=GA_CUTOFF_DAYS?'Preterm':'';if(days>GA_TERM_DAYS)return 'Post-dates';return '';}
+function gaRelevant(pregnant,days,cutoffDays){if(!pregnant)return false;if(days==null)return true;return days>=(cutoffDays==null?GA_CUTOFF_DAYS:cutoffDays);}
+function gaInfo(p,today,cutoffDays){const pregnant=!p||p.pregnant!==false;const dating=p&&p.dating||null;
+ const days=pregnant?gaDays(dating,today):null;const edc=pregnant&&days!=null?gaEdc(dating):null;
+ return {pregnant,known:days!=null,days,edc,method:dating&&dating.method==='usg'?'usg':'lmp',ga:gaFmt(days),edcText:gaFmtDate(edc),
+  tag:pregnant?gaTag(days):'',relevant:gaRelevant(pregnant,days,cutoffDays)};}
+/* GACORE-END */
+
 /* ---------- ids, time ---------- */
 function uid(){try{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
  const a=new Uint8Array(16);try{crypto.getRandomValues(a);}catch(e){for(let i=0;i<16;i++)a[i]=Math.random()*256|0;}
@@ -218,7 +277,7 @@ function fmtDur(ms){ms=Math.max(0,ms);const m=Math.floor(ms/MIN);if(m<60)return 
 function ago(t){const ms=Date.now()-t;return ms<MIN?'just now':fmtDur(ms)+' ago';}
 
 /* ---------- storage ---------- */
-function fresh(){return {patients:[],settings:{intervals:JSON.parse(JSON.stringify(DEF))},version:1};}
+function fresh(){return {patients:[],settings:{intervals:JSON.parse(JSON.stringify(DEF)),gaCutoffWeeks:GA_CUTOFF_DAYS/7},version:1};}
 function parseStore(s){const o=JSON.parse(s);if(!o||typeof o!=='object'||!Array.isArray(o.patients))throw new Error('bad store');return o;}
 function load(){
  let raw=null;try{raw=localStorage.getItem(KEY);}catch(e){}
@@ -237,6 +296,7 @@ function normalize(){
  for(const s of ['s1','s2']){out[s]={};for(const k of ['fhr','ctx','pr','bp']){const v=iv[s]&&+iv[s][k];out[s][k]=(v>0&&v<=1440)?v:DEF[s][k];}}
  if(JSON.stringify(out)===OLD_DEF)for(const s of ['s1','s2'])out[s]={...DEF[s]}; // hospital protocol (v2): untouched old defaults -> new defaults
  db.settings.intervals=out;db.version=1;
+ const cw=+db.settings.gaCutoffWeeks;db.settings.gaCutoffWeeks=(Number.isInteger(cw)&&cw>=12&&cw<=40)?cw:GA_CUTOFF_DAYS/7;
  db.patients=db.patients.filter(p=>p&&typeof p==='object'&&p.id).map(fixP);
 }
 function fixP(p){
@@ -246,8 +306,12 @@ function fixP(p){
  p.stage=p.stage===2?2:1;
  if(!isFinite(p.admittedAt))p.admittedAt=Date.now();
  if(!isFinite(p.sectionSince))p.sectionSince=p.shifts.length?p.shifts[p.shifts.length-1].at:p.admittedAt;
+ if(typeof p.pregnant!=='boolean')p.pregnant=true; // legacy records: pregnant, dating unknown
+ p.dating=fixDating(p.dating);
  return p;
 }
+function fixDating(d){d=d&&typeof d==='object'?d:{};const ok=s=>gaParse(s)!=null?String(s).trim():null;
+ return {method:d.method==='usg'?'usg':'lmp',lmp:ok(d.lmp),edc:ok(d.edc)};}
 function save(){
  try{const s=JSON.stringify(db);localStorage.setItem(KEY,s);localStorage.setItem(BAK,s);}
  catch(e){toast('Could not save on this phone (storage full or blocked).');}
@@ -269,18 +333,36 @@ function lv(k,v){if(v==null)return '';
  if(k==='sbp')return (v>=140||v<90)?'red':'';
  if(k==='dbp')return v>=90?'red':'';
  if(k==='ctx')return v>5?'red':'';return '';}
-function obsFlags(o){const f=[];
- if(o.fhr!=null){if(o.fhr<110)f.push({k:'fhr',lv:'red',t:'FHR '+o.fhr+' low'});else if(o.fhr>160)f.push({k:'fhr',lv:'red',t:'FHR '+o.fhr+' high'});}
+/* gestational-age gating: FHR & contractions only when pregnant and GA >= cutoff (or dating unknown) */
+function cutW(){return db.settings.gaCutoffWeeks||GA_CUTOFF_DAYS/7;}
+function gi(p){return gaInfo(p,gaToday(),cutW()*7);}
+function relP(p){return gi(p).relevant;}
+function pparams(p){return relP(p)?PARAMS:PARAMS.filter(x=>x[0]==='pr'||x[0]==='bp');}
+function visKeys(rel){return rel?['fhr','pr','sbp','dbp','ctx','dur']:['pr','sbp','dbp'];}
+function visObs(p,rel){return rel?p.obs:p.obs.filter(o=>o.pr!=null||o.sbp!=null||o.dbp!=null);}
+function hiddenFC(p,rel){return rel?0:p.obs.filter(o=>o.fhr!=null||o.ctx!=null||o.dur!=null).length;}
+function hiddenNote(p){const g=gi(p);if(g.relevant||!hiddenFC(p,false))return '';
+ return `<div class="hidnote" data-hiddennote>FHR/contraction readings hidden: ${g.pregnant?'GA below '+cutW()+' wks':'not pregnant'}</div>`;}
+function gaChips(p,page){const g=gi(p);let h='';
+ if(!g.pregnant)h='<span class="gachip np" data-ga="np">Not pregnant</span>';
+ else if(!g.known)h='<span class="gachip unk" data-ga="unknown">GA unknown</span>'+(page&&!p.dischargedAt?'<button class="hintchip" data-act="editp" data-addlmp>Add LMP</button>':'<span class="hintchip" data-addlmp>Add LMP</span>');
+ else{h=`<span class="gachip" data-ga="${g.days}">GA ${esc(g.ga)}</span>`+(g.tag?`<span class="tagchip" data-tag="${esc(g.tag)}">${esc(g.tag)}</span>`:'');
+  if(page&&g.edcText)h+=`<span class="edc" data-edc="${esc(g.edc)}">EDC ${esc(g.edcText)} <span class="hint">(${g.method==='usg'?'USG':'LMP'})</span></span>`;}
+ return `<div class="garow">${h}</div>`;}
+function gaText(p){const g=gi(p);if(!g.pregnant)return 'Not pregnant';if(!g.known)return 'GA: unknown (no LMP/EDC entered)';
+ return 'GA: '+g.ga+(g.tag?' ('+g.tag+')':'')+' · EDC '+g.edcText+' (by '+(g.method==='usg'?'USG':'LMP')+')';}
+function obsFlags(o,rel){const f=[];rel=rel!==false;
+ if(rel&&o.fhr!=null){if(o.fhr<110)f.push({k:'fhr',lv:'red',t:'FHR '+o.fhr+' low'});else if(o.fhr>160)f.push({k:'fhr',lv:'red',t:'FHR '+o.fhr+' high'});}
  if(o.sbp!=null||o.dbp!=null){const s=o.sbp,d=o.dbp,b=bpStr(o);
   if((s!=null&&s>=160)||(d!=null&&d>=110))f.push({k:'bp',lv:'red',t:'BP '+b+' severe'});
   else if((s!=null&&s>=140)||(d!=null&&d>=90))f.push({k:'bp',lv:'red',t:'BP '+b+' high'});
   else if(s!=null&&s<90)f.push({k:'bp',lv:'red',t:'BP '+b+' low'});}
  if(o.pr!=null){if(o.pr>120)f.push({k:'pr',lv:'red',t:'PR '+o.pr+' high'});else if(o.pr<50)f.push({k:'pr',lv:'red',t:'PR '+o.pr+' low'});else if(o.pr>100)f.push({k:'pr',lv:'amber',t:'PR '+o.pr});}
- if(o.ctx!=null&&o.ctx>5)f.push({k:'ctx',lv:'red',t:'Ctx '+o.ctx+'/10 min tachysystole'});
+ if(rel&&o.ctx!=null&&o.ctx>5)f.push({k:'ctx',lv:'red',t:'Ctx '+o.ctx+'/10 min tachysystole'});
  return f;}
 function sortedObs(p){return [...p.obs].sort((a,b)=>b.t-a.t);}
 function lastWith(p,k){let best=null;for(const o of p.obs)if(has(o,k)&&(!best||o.t>best.t))best=o;return best;}
-function latestFlags(p){const f=[];for(const [k] of PARAMS){const o=lastWith(p,k);if(o)f.push(...obsFlags(o).filter(x=>x.k===k));}return f;}
+function latestFlags(p){const f=[],rel=relP(p);for(const [k] of pparams(p)){const o=lastWith(p,k);if(o)f.push(...obsFlags(o,rel).filter(x=>x.k===k));}return f;}
 function flagsHTML(f){return f.length?'<div class="flags">'+f.map(x=>`<span class="flag ${x.lv==='amber'?'amber':''}" data-flag="${x.lv}">${esc(x.t)}</span>`).join('')+'</div>':'';}
 
 /* ---------- obs due ---------- */
@@ -292,7 +374,7 @@ function dueState(d){const o=d.over;
  const left=Math.ceil(-o/MIN)*MIN;
  if(left<=5*MIN)return {cls:'soon',text:'Due in '+fmtDur(left)};
  return {cls:'ok',text:'Due in '+fmtDur(left)};}
-function mostUrgent(p,now){let best=null;for(const [k,,s] of PARAMS){const d=due(p,k,now);if(!best||d.over>best.d.over)best={d,s};}
+function mostUrgent(p,now){let best=null;for(const [k,,s] of pparams(p)){const d=due(p,k,now);if(!best||d.over>best.d.over)best={d,s};}
  const st=dueState(best.d);return {cls:st.cls,over:best.d.over,text:best.s+' '+st.text.charAt(0).toLowerCase()+st.text.slice(1)};}
 function urgency(p,now){const f=latestFlags(p);const r=f.filter(x=>x.lv==='red').length,a=f.length-r;
  return Math.max(-600,mostUrgent(p,now).over/MIN)+r*60+a*20;}
@@ -307,6 +389,7 @@ function render(){
  else if(ui.view==='settings')a.innerHTML=renderSettings();
  else{ui.view='home';a.innerHTML=renderHome();}
  if(ui.focusOrder){ui.focusOrder=false;const i=$('#orderText');if(i)i.focus();}
+ if(ui.view==='edit')gaFormSync();
 }
 const FOOT='<footer>Data is stored only on this phone.</footer>';
 const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b5f63"/><polyline points="6,36 20,36 25,24 31,46 37,16 42,36 58,36" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
@@ -345,11 +428,11 @@ function listHTML(){
 function activeCard(p){
  const now=Date.now(),f=latestFlags(p),mu=mostUrgent(p,now);
  const red=f.some(x=>x.lv==='red')||mu.cls==='over';const amber=f.length||mu.cls==='due'||mu.cls==='soon';
- const last=p.obs.length?Math.max(...p.obs.map(o=>o.t)):null;
+ const vo=visObs(p,relP(p));const last=vo.length?Math.max(...vo.map(o=>o.t)):null;
  const other=p.stage===1?2:1;const ck='shift:'+p.id;
  let h=`<div class="card pcard ${red?'lv-red':amber?'lv-amber':'lv-ok'}" data-act="open" data-id="${esc(p.id)}" data-pcard="${esc(p.name)}">
  <div class="row sb"><span class="pname">${esc(p.name)}</span>${stageChip(p,false)}</div>
- <div class="meta">${metaLine(p)}</div>${p.diagnosis?`<div class="dx">${esc(p.diagnosis.split('\n')[0])}</div>`:''}
+ <div class="meta">${metaLine(p)}</div>${gaChips(p,false)}${p.diagnosis?`<div class="dx">${esc(p.diagnosis.split('\n')[0])}</div>`:''}
  ${flagsHTML(f)}
  <div class="cardfoot"><span class="dueitem ${mu.cls}" data-due="${mu.cls}">${esc(mu.text)}</span><span class="since">${last?'Last obs '+ago(last):'No obs yet'}</span></div>`;
  if(ui.confirm===ck)h+=shiftConfirm(p);
@@ -363,7 +446,7 @@ function shiftConfirm(p){const other=p.stage===1?2:1;
 function dischCard(p){
  return `<div class="card pcard" data-act="open" data-id="${esc(p.id)}" data-pcard="${esc(p.name)}">
  <div class="row sb"><span class="pname">${esc(p.name)}</span>${stageChip(p,false)}</div>
- <div class="meta">${metaLine(p)}</div>
+ <div class="meta">${metaLine(p)}</div>${gaChips(p,false)}
  <div class="cardfoot"><span class="since">Discharged ${fmtT(p.dischargedAt)}</span><span class="dueitem ok" data-daysleft>Auto-deletes in ${daysLeft(p)}</span></div></div>`;
 }
 function metaLine(p){return [p.age!=null&&p.age!==''?esc(p.age)+' y':'',p.unit?esc(p.unit):''].filter(Boolean).join(' · ')||'&nbsp;';}
@@ -373,14 +456,15 @@ function renderPatient(){
  let h=`<header class="top"><button class="back" data-act="home">‹ Patients</button><div class="toptitle">${esc(p.name)}</div><span style="width:70px"></span></header>`;
  if(ro)h+=`<div class="banner info">Discharged ${fmtT(p.dischargedAt)} · read-only · auto-deletes in ${daysLeft(p)}.</div>`;
  h+=`<section class="card"><div class="pname" id="pName">${esc(p.name)}</div><div class="meta">${metaLine(p)}</div>
+ <div data-live="ga" data-rel="${relP(p)}">${gaChips(p,true)}</div>
  ${p.diagnosis?`<div class="dx">${esc(p.diagnosis)}</div>`:''}
  <div data-live="stage">${stageLive(p)}</div>
  <div class="times">Admitted ${fmtT(p.admittedAt)}${p.shifts.map(s=>' · '+esc(s.to)+' '+fmtT(s.at)).join('')}</div>`;
  if(!ro){h+=ui.confirm==='shift:'+p.id?shiftConfirm(p):`<div class="cardact"><button data-act="cfm" data-v="shift:${esc(p.id)}" id="btnShift">Shift to Stage ${other} →</button></div>`;}
- h+=`<div data-live="flags">${flagsHTML(latestFlags(p))}</div></section>`;
+ h+=`<div data-live="flags">${flagsHTML(latestFlags(p))}</div>${hiddenNote(p)}</section>`;
  if(!ro)h+=`<section class="card"><h3>Obs due <span class="hint">Stage ${p.stage} intervals</span></h3><div data-live="due">${dueHTML(p)}</div></section>`;
  h+=`<section class="card"><h3>Chart</h3><div id="chartBox">${chartHTML(p)}</div></section>`;
- h+=`<section class="card"><h3>Observations <span class="hint">${p.obs.length}</span></h3>${obsListHTML(p,ro)}</section>`;
+ h+=`<section class="card"><h3>Observations <span class="hint">${visObs(p,relP(p)).length}</span></h3>${obsListHTML(p,ro)}</section>`;
  h+=`<section class="card"><h3>Orders <span class="hint">${p.orders.filter(o=>!o.doneAt).length} pending</span></h3>${ordersHTML(p,ro)}</section>`;
  h+=`<section class="card">`;
  if(!ro){
@@ -395,21 +479,21 @@ function renderPatient(){
  return h+FOOT;
 }
 function dueHTML(p){const now=Date.now();
- return '<ul class="due">'+PARAMS.map(([k,l])=>{const d=due(p,k,now),st=dueState(d);
+ return '<ul class="due">'+pparams(p).map(([k,l])=>{const d=due(p,k,now),st=dueState(d);
   const last=d.last?'last '+fmtT(d.last.t)+' ('+ago(d.last.t)+')':'none yet, counted from '+fmtT(d.base);
   return `<li class="${st.cls}" data-due-k="${k}" data-due-cls="${st.cls}"><span class="dl">${l}</span><span class="dd">every ${d.iv} min · ${last}</span><span class="ds">${esc(st.text)}</span></li>`;}).join('')+'</ul>';}
 function stageLive(p){return '<div class="row" style="margin-top:10px">'+stageChip(p,true).replace('stage s'+p.stage+' big','stage s'+p.stage+' big" style="margin-top:0')+(p.dischargedAt?'':`<span class="elapsed" style="font-weight:650">in Stage ${p.stage} for ${fmtDur(Date.now()-p.sectionSince)}</span>`)+'</div>';}
 function vs(k,v){return `<span class="v ${lv(k,v)}">${v}</span>`;}
-function obsValsHTML(o){const a=[];
- if(o.fhr!=null)a.push(`<span><span class="pl">FHR</span>${vs('fhr',o.fhr)}</span>`);
+function obsValsHTML(o,rel){const a=[];rel=rel!==false;
+ if(rel&&o.fhr!=null)a.push(`<span><span class="pl">FHR</span>${vs('fhr',o.fhr)}</span>`);
  if(o.pr!=null)a.push(`<span><span class="pl">PR</span>${vs('pr',o.pr)}</span>`);
  if(o.sbp!=null||o.dbp!=null)a.push(`<span><span class="pl">BP</span>${o.sbp!=null?vs('sbp',o.sbp):'–'}/${o.dbp!=null?vs('dbp',o.dbp):'–'}</span>`);
- if(o.ctx!=null||o.dur!=null)a.push(`<span><span class="pl">Ctx</span>${o.ctx!=null?vs('ctx',o.ctx):'–'}/10 min${o.dur!=null?', '+o.dur+' s':''}</span>`);
+ if(rel&&(o.ctx!=null||o.dur!=null))a.push(`<span><span class="pl">Ctx</span>${o.ctx!=null?vs('ctx',o.ctx):'–'}/10 min${o.dur!=null?', '+o.dur+' s':''}</span>`);
  return a.join('');}
-function obsListHTML(p,ro){const L=sortedObs(p);
+function obsListHTML(p,ro){const rel=relP(p);const L=sortedObs({obs:visObs(p,rel)});
  if(!L.length)return '<div class="empty" style="padding:14px">No observations yet.</div>';
  return '<ul class="list">'+L.map(o=>{const ck='delobs:'+o.id;
-  let h=`<li class="obs" data-obs="${esc(o.id)}"><div class="ot">${fmtT(o.t)}</div><div class="ov">${obsValsHTML(o)}</div>${flagsHTML(obsFlags(o))}`;
+  let h=`<li class="obs" data-obs="${esc(o.id)}"><div class="ot">${fmtT(o.t)}</div><div class="ov">${obsValsHTML(o,rel)}</div>${flagsHTML(obsFlags(o,rel))}`;
   if(!ro){h+=ui.confirm===ck?`<div class="cfm red"><div class="q">Delete this observation?</div><div class="btns"><button class="dangerfill" data-act="delObsYes" data-oid="${esc(o.id)}">Yes, delete</button><button data-act="cfmNo">No</button></div></div>`
    :`<div class="oa"><button class="small" data-act="editobs" data-oid="${esc(o.id)}">Edit</button><button class="small danger" data-act="cfm" data-v="${esc(ck)}">Delete</button></div>`;}
   return h+'</li>';}).join('')+'</ul>';}
@@ -435,6 +519,15 @@ function renderEdit(){
  <div class="field"><label for="fUnit">Unit</label><input id="fUnit" name="unit" autocomplete="off" value="${esc(p?p.unit||'':'')}"></div>
  <div class="field"><label for="fDx">Diagnosis</label><textarea id="fDx" name="diagnosis" rows="3">${esc(p?p.diagnosis||'':'')}</textarea></div>
  <div class="field"><label for="fAdm">Admitted</label><input id="fAdm" name="admittedAt" type="datetime-local" value="${toInp(p?p.admittedAt:Date.now())}"><div class="ferr">${esc(e.adm||'')}</div></div>`;
+ const preg=p?p.pregnant!==false:true;const dt=(p&&p.dating)||{method:'lmp',lmp:null,edc:null};const usg=dt.method==='usg';const today=gaStr(gaToday());
+ h+=`<div class="field"><label class="switch" for="fPreg"><input type="checkbox" id="fPreg" name="pregnant" ${preg?'checked':''}><span class="sw" aria-hidden="true"></span><span>Pregnant</span></label></div>
+ <div class="dating" id="datingBox" ${preg?'':'hidden'}>
+ <div class="field"><label id="dmLbl">Dating by</label><div class="segr" role="radiogroup" aria-labelledby="dmLbl">
+ <label class="segopt"><input type="radio" name="dmethod" id="dmLmp" value="lmp" ${usg?'':'checked'}><span>LMP</span></label>
+ <label class="segopt"><input type="radio" name="dmethod" id="dmUsg" value="usg" ${usg?'checked':''}><span>USG EDC</span></label></div></div>
+ <div class="field" id="lmpField" ${usg?'hidden':''}><label for="fLmp">LMP (first day of last period)</label><input id="fLmp" name="lmp" type="date" max="${today}" value="${esc(dt.lmp||'')}"><div class="gaprev muted" id="lmpPrev" aria-live="polite"></div></div>
+ <div class="field" id="edcField" ${usg?'':'hidden'}><label for="fEdc">EDC from ultrasound</label><input id="fEdc" name="edc" type="date" value="${esc(dt.edc||'')}"><div class="gaprev muted" id="edcPrev" aria-live="polite"></div></div>
+ </div>`;
  if(p)h+=`<div class="hint" style="margin-bottom:12px">Section: Stage ${p.stage}${p.shifts.length?' (shift times are edited by shifting again)':''}. Use “Shift to Stage ${p.stage===1?2:1}” on the patient page to move sections.</div>`;
  h+=`<div class="btnrow"><button type="button" data-act="${p?'backToP':'home'}">Cancel</button><button type="submit" class="primary" id="btnSavePatient">Save</button></div></form>`+FOOT;
  return h;
@@ -445,6 +538,7 @@ function renderSettings(){
  <form class="card" data-form="settings" novalidate><h3>Observation intervals (minutes)</h3>
  <div class="note"><b>Set these to your unit protocol.</b> Obs-due reminders use the interval for the section the patient is in.</div>
  <table class="settbl"><tr><th></th><th>Stage 1</th><th>Stage 2</th></tr>${row('fhr','FHR')}${row('ctx','Contractions')}${row('pr','PR')}${row('bp','BP')}</table>
+ <div class="field" style="margin-top:14px"><label for="sGaCut">FHR &amp; contractions from (weeks)</label><input id="sGaCut" name="gaCutoff" inputmode="numeric" pattern="[0-9]*" value="${cutW()}" style="max-width:110px"><div class="hint" style="margin-top:4px">Below this gestational age, FHR and contractions are not asked for, due or flagged (12–40). Patients with no LMP/EDC entered always show them.</div></div>
  <div class="ferr" id="setErr">${esc((ui.errs&&ui.errs.set)||'')}</div>
  <div class="btnrow" style="margin-top:10px"><button type="button" data-act="resetSet">Reset defaults</button><button type="submit" class="primary" id="btnSaveSet">Save</button></div></form>
  <section class="card"><h3>Data</h3><div class="hint" style="margin-bottom:10px">All records are kept only in this phone's browser storage. Discharged patients are deleted 7 days after discharge.</div>`;
@@ -455,7 +549,7 @@ function renderSettings(){
 
 /* ---------- chart (inline SVG) ---------- */
 function chartHTML(p){
- const obs=[...p.obs].sort((a,b)=>a.t-b.t);
+ const rel=relP(p);const obs=[...visObs(p,rel)].sort((a,b)=>a.t-b.t);
  if(!obs.length)return '<div class="hint">The chart appears after the first observation.</div>';
  const now=Date.now();
  let t0=obs[0].t,t1=obs[obs.length-1].t;
@@ -469,7 +563,7 @@ function chartHTML(p){
  const panels=[{k:'fhr',t:'FHR',h:116,min:80,max:200,ticks:[80,110,160,200],band:[110,160]},
   {k:'pr',t:'PR',h:84,min:40,max:160,ticks:[60,100,140],band:[60,100]},
   {k:'bp',t:'BP',h:116,min:40,max:200,ticks:[60,90,140,180],refs:[90,140]},
-  {k:'ctx',t:'Ctx/10',h:76,min:0,max:5,ticks:[0,1,2,3,4,5]}];
+  {k:'ctx',t:'Ctx/10',h:76,min:0,max:5,ticks:[0,1,2,3,4,5]}].filter(P=>rel||(P.k!=='fhr'&&P.k!=='ctx'));
  const TOP=24,GAP=22;let y=TOP;for(const P of panels){y+=GAP;P.y=y;y+=P.h;}const H=y+30;
  const Y=(P,v)=>P.y+P.h-(Math.max(P.min,Math.min(P.max,v))-P.min)/(P.max-P.min)*P.h;
  let L=`<svg class="yax" width="40" height="${H}" viewBox="0 0 40 ${H}" aria-hidden="true">`;
@@ -516,7 +610,7 @@ function chartHTML(p){
  L+='</svg>';S+='</svg>';
  const sw=(c)=>`<svg width="14" height="14"><rect class="${c}" x="1" y="1" width="12" height="12"/></svg>`;
  return `<div class="chartwrap" id="chartWrap">${L}<div class="chartscroll" id="chartScroll">${S}</div><div class="tip" id="tip" hidden></div></div>
- <div class="legend"><span>Contractions:</span><span>${sw('cx-light')}&lt;20 s</span><span>${sw('cx-hatch')}20–40 s</span><span>${sw('cx-solid')}&gt;40 s</span></div>
+ ${rel?`<div class="legend"><span>Contractions:</span><span>${sw('cx-light')}&lt;20 s</span><span>${sw('cx-hatch')}20–40 s</span><span>${sw('cx-solid')}&gt;40 s</span></div>`:''}
  <div class="legend"><span style="color:var(--green)">■ normal band</span><span><span style="color:var(--red)">●</span> outside normal</span><span>Tap a point for value${W>avail+4?' · swipe chart sideways for earlier hours':''}</span></div>`;
 }
 function scrollChartEnd(){const s=$('#chartScroll');if(s)s.scrollLeft=s.scrollWidth;}
@@ -530,13 +624,15 @@ function renderSheet(){
  if(s.type==='obs')b=obsSheet(s);else if(s.type==='share')b=shareSheet(s);else if(s.type==='import')b=importSheet(s);
  el.innerHTML=`<div class="backdrop" data-act="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true">${b}</div>`;
 }
-function obsSheet(s){const p=getP(s.pid);const o=s.oid?p.obs.find(x=>x.id===s.oid):null;const v=s.vals||{};const e=s.errs||{};
+function obsSheet(s){const p=getP(s.pid);const o=s.oid?p.obs.find(x=>x.id===s.oid):null;const v=s.vals||{};const e=s.errs||{};const g=gi(p),rel=g.relevant;
+ const ctxLine=!g.pregnant?'Not pregnant · BP &amp; PR only':!rel?`GA ${esc(g.ga)} · FHR &amp; contractions not recorded below ${cutW()} wks`:'';
  const f=(name,label,mode)=>`<div class="field"><label for="o_${name}">${label}</label><input id="o_${name}" name="${name}" inputmode="${mode||'numeric'}" pattern="[0-9]*" autocomplete="off" class="${e[name]?'bad':''}" value="${esc(v[name]!=null?v[name]:(o&&o[name]!=null?o[name]:''))}"><div class="ferr" data-err="${name}">${esc(e[name]||'')}</div></div>`;
  return `<div class="grab"></div><form data-form="obs" id="obsForm" novalidate>
  <div class="sheethead"><button type="button" class="ghost" data-act="closeSheet">Cancel</button><h2>${o?'Edit':'Add'} observation</h2><button type="submit" class="primary" id="btnSaveObsTop">Save</button></div>
- <div class="hint" style="text-align:center;margin:-4px 0 8px">${esc(p.name)} · Stage ${p.stage}</div>
+ <div class="hint" style="text-align:center;margin:-4px 0 8px">${esc(p.name)} · Stage ${p.stage}${ctxLine?`<br><span data-obsga>${ctxLine}</span>`:''}</div>
  <div class="field"><label for="o_t">Time</label><input id="o_t" name="t" type="datetime-local" class="${e.t?'bad':''}" value="${esc(v.t!=null?v.t:toInp(o?o.t:Date.now()))}"><div class="ferr" data-err="t">${esc(e.t||'')}</div></div>
- <div class="ograd">${f('fhr','FHR (bpm)')}${f('pr','PR – maternal (bpm)')}${f('ctx','Contractions /10 min')}${f('dur','Duration (s)')}${f('sbp','BP systolic')}${f('dbp','BP diastolic')}</div>
+ <div class="ograd">${rel?f('fhr','FHR (bpm)')+f('pr','PR – maternal (bpm)')+f('ctx','Contractions /10 min')+f('dur','Duration (s)')+f('sbp','BP systolic')+f('dbp','BP diastolic')
+  :f('sbp','BP systolic')+f('dbp','BP diastolic')+f('pr','PR – maternal (bpm)')}</div>
  <div class="ferr" data-err="all" style="margin-bottom:8px">${esc(e.all||'')}</div>
  <button type="submit" class="primary" style="width:100%;min-height:52px" id="btnSaveObs">Save observation</button></form>`;}
 function shareSheet(s){
@@ -555,7 +651,7 @@ function importSheet(s){
  if(s.err)h+=`<div class="banner err" id="importErr">${esc(s.err)}</div>`;
  if(s.items){
   h+=`<div class="hint" style="margin-bottom:6px">Found ${s.items.length} patient${s.items.length>1?'s':''}:</div>`;
-  s.items.forEach((it,i)=>{const p=it.p;h+=`<div class="imp" data-imp="${i}"><b>${esc(p.name)}</b> <span class="stage s${p.stage}">Stage ${p.stage}</span><div class="hint">${p.obs.length} obs · ${p.orders.length} orders${p.age!=null?' · '+esc(p.age)+' y':''}${p.unit?' · '+esc(p.unit):''}</div>`;
+  s.items.forEach((it,i)=>{const p=it.p;h+=`<div class="imp" data-imp="${i}"><b>${esc(p.name)}</b> <span class="stage s${p.stage}">Stage ${p.stage}</span><div class="hint">${p.obs.length} obs · ${p.orders.length} orders${p.age!=null?' · '+esc(p.age)+' y':''}${p.unit?' · '+esc(p.unit):''}</div><div class="hint" data-impga>${esc(gaText(p))}</div>`;
    if(it.match)h+=`<div class="hint" style="color:var(--amber);margin-top:6px">Already on this phone as “${esc(it.match.name)}”.</div><div class="seg"><button class="${it.choice==='update'?'on':''}" data-act="impChoice" data-i="${i}" data-v="update">Update existing</button><button class="${it.choice==='copy'?'on':''}" data-act="impChoice" data-i="${i}" data-v="copy">Add as copy</button></div>`;
    h+='</div>';});
   const ok=s.items.every(it=>!it.match||it.choice);
@@ -564,11 +660,12 @@ function importSheet(s){
  return h;}
 
 /* ---------- share text + code ---------- */
-function obsLine(o){const a=[];if(o.fhr!=null)a.push('FHR '+o.fhr);if(o.pr!=null)a.push('PR '+o.pr);if(o.sbp!=null||o.dbp!=null)a.push('BP '+bpStr(o));
- if(o.ctx!=null||o.dur!=null)a.push('Ctx '+(o.ctx!=null?o.ctx:'–')+'/10min'+(o.dur!=null?' '+o.dur+'s':''));
- const f=obsFlags(o);return fmtD(o.t)+'  '+a.join(', ')+(f.length?'  [! '+f.map(x=>x.t).join('; ')+']':'');}
+function obsLine(o,rel){rel=rel!==false;const a=[];if(rel&&o.fhr!=null)a.push('FHR '+o.fhr);if(o.pr!=null)a.push('PR '+o.pr);if(o.sbp!=null||o.dbp!=null)a.push('BP '+bpStr(o));
+ if(rel&&(o.ctx!=null||o.dur!=null))a.push('Ctx '+(o.ctx!=null?o.ctx:'–')+'/10min'+(o.dur!=null?' '+o.dur+'s':''));
+ const f=obsFlags(o,rel);return fmtD(o.t)+'  '+a.join(', ')+(f.length?'  [! '+f.map(x=>x.t).join('; ')+']':'');}
 function patientText(p){const now=Date.now(),L=[];
  L.push('*'+p.name+'*'+(p.age!=null&&p.age!==''?', '+p.age+' y':'')+(p.unit?' · '+p.unit:''));
+ L.push(gaText(p));
  if(p.diagnosis)L.push('Dx: '+p.diagnosis);
  L.push('Admitted: '+fmtD(p.admittedAt));
  L.push('Section: Stage '+p.stage+(p.dischargedAt?'':' (for '+fmtDur(now-p.sectionSince)+')'));
@@ -577,10 +674,10 @@ function patientText(p){const now=Date.now(),L=[];
  const pend=p.orders.filter(o=>!o.doneAt).sort((a,b)=>a.createdAt-b.createdAt),done=p.orders.filter(o=>o.doneAt).sort((a,b)=>a.doneAt-b.doneAt);
  L.push('Pending orders:'+(pend.length?'':' none'));pend.forEach(o=>L.push('- '+o.text+' (ordered '+fmtD(o.createdAt)+')'));
  L.push('Done orders:'+(done.length?'':' none'));done.forEach(o=>L.push('- '+o.text+' (done '+fmtD(o.doneAt)+')'));
- const ob=sortedObs(p).slice(0,6);L.push('Last obs'+(p.obs.length>6?' (6 of '+p.obs.length+')':'')+':'+(ob.length?'':' none'));ob.forEach(o=>L.push(obsLine(o)));
+ const rel=relP(p),vo=visObs(p,rel);const ob=sortedObs({obs:vo}).slice(0,6);L.push('Last obs'+(vo.length>6?' (6 of '+vo.length+')':'')+':'+(ob.length?'':' none'));ob.forEach(o=>L.push(obsLine(o,rel)));
  return L.join('\n');}
 function summaryOf(ps,title){return 'LR Monitor handover · '+title+' · '+fmtD(Date.now())+'\n\n'+ps.map(patientText).join('\n\n— — —\n\n');}
-function exportP(p){const o={id:p.id,src:p.src||p.id,name:p.name,age:p.age,unit:p.unit,diagnosis:p.diagnosis,admittedAt:p.admittedAt,stage:p.stage,sectionSince:p.sectionSince,shifts:p.shifts,orders:p.orders,obs:p.obs.map(x=>{const y={id:x.id,t:x.t};for(const k of ['fhr','pr','sbp','dbp','ctx','dur'])if(x[k]!=null)y[k]=x[k];return y;})};return o;}
+function exportP(p){const o={id:p.id,src:p.src||p.id,name:p.name,age:p.age,unit:p.unit,diagnosis:p.diagnosis,admittedAt:p.admittedAt,stage:p.stage,sectionSince:p.sectionSince,pregnant:p.pregnant!==false,dating:fixDating(p.dating),shifts:p.shifts,orders:p.orders,obs:p.obs.map(x=>{const y={id:x.id,t:x.t};for(const k of ['fhr','pr','sbp','dbp','ctx','dur'])if(x[k]!=null)y[k]=x[k];return y;})};return o;}
 function b64u(bytes){let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unb64u(str){str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';const s=atob(str);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
 async function encodeCode(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj));
@@ -608,7 +705,10 @@ function sanitize(r){if(!r||typeof r!=='object'||!String(r.name||'').trim())thro
   shifts:(Array.isArray(r.shifts)?r.shifts:[]).filter(s=>s&&num(s.at)&&(s.to==='Stage 1'||s.to==='Stage 2')).map(s=>({to:s.to,at:+s.at})),
   orders:(Array.isArray(r.orders)?r.orders:[]).filter(o=>o&&o.text).map(o=>({id:str(o.id,80)||uid(),text:str(o.text,500),createdAt:num(o.createdAt)||now,doneAt:num(o.doneAt)})),
   obs:(Array.isArray(r.obs)?r.obs:[]).filter(o=>o&&num(o.t)).map(o=>{const y={id:str(o.id,80)||uid(),t:+o.t};for(const k of ['fhr','pr','sbp','dbp','ctx','dur']){const v=num(o[k]);if(v!=null)y[k]=v;}return y;})};
- p.sectionSince=num(r.sectionSince)||(p.shifts.length?p.shifts[p.shifts.length-1].at:adm);return p;}
+ p.sectionSince=num(r.sectionSince)||(p.shifts.length?p.shifts[p.shifts.length-1].at:adm);
+ if(typeof r.pregnant==='boolean')p.pregnant=r.pregnant; // older codes have no pregnant/dating: left undefined here, defaulted by fixP / kept on update
+ if(r.dating&&typeof r.dating==='object')p.dating=fixDating(r.dating);
+ return p;}
 async function prepShare(ps,title){const s={type:'share',ids:ps.map(p=>p.id),title};openSheet(s);
  try{const summary=summaryOf(ps,title);const code=await encodeCode({v:1,p:ps.map(exportP)});
   if(ui.sheet!==s)return;s.summary=summary;s.full=summary+'\n\nTo import: open LR Monitor › Import › paste this whole message.\n'+code;}
@@ -663,7 +763,7 @@ const A={
  tick(el){const p=cur(),o=p.orders.find(x=>x.id===el.dataset.oid);if(!o)return;o.doneAt=o.doneAt?null:Date.now();touch(p);save();rerender();},
  delOrdYes(el){const p=cur();p.orders=p.orders.filter(x=>x.id!==el.dataset.oid);touch(p);save();ui.confirm=null;rerender();},
  delObsYes(el){const p=cur();p.obs=p.obs.filter(x=>x.id!==el.dataset.oid);touch(p);save();ui.confirm=null;toast('Observation deleted');rerender();},
- addobs(){openSheet({type:'obs',pid:ui.pid});const i=$('#o_fhr');if(i)i.focus();},
+ addobs(){openSheet({type:'obs',pid:ui.pid});const i=$('#o_fhr')||$('#o_sbp');if(i)i.focus();},
  editobs(el){openSheet({type:'obs',pid:ui.pid,oid:el.dataset.oid});},
  closeSheet(){closeSheet();},
  share(){const p=cur();prepShare([p],p.name);},
@@ -680,6 +780,7 @@ const A={
   for(const it of s.items){const p=it.p;
    if(it.match&&it.choice==='update'){const e=it.match;
     for(const k of ['name','age','unit','diagnosis','admittedAt','stage','sectionSince','shifts'])e[k]=p[k];
+    if(typeof p.pregnant==='boolean')e.pregnant=p.pregnant;if(p.dating)e.dating=p.dating;
     const mo=new Map(e.obs.map(o=>[o.id,o]));p.obs.forEach(o=>mo.set(o.id,o));e.obs=[...mo.values()];
     const mr=new Map(e.orders.map(o=>[o.id,o]));p.orders.forEach(o=>mr.set(o.id,o));e.orders=[...mr.values()];
     delete e.dischargedAt;touch(e);lastId=e.id;}
@@ -687,7 +788,7 @@ const A={
    n++;}
   save();closeSheet();toast('Imported '+n+' patient'+(n>1?'s':''));
   ui.tab=s.items[0].p.stage;if(n===1)go('#/p/'+encodeURIComponent(lastId));else{ui.tab=s.items[0].p.stage;go('#/');rerender();}},
- resetSet(){db.settings.intervals=JSON.parse(JSON.stringify(DEF));save();toast('Defaults restored');rerender();},
+ resetSet(){db.settings.intervals=JSON.parse(JSON.stringify(DEF));db.settings.gaCutoffWeeks=GA_CUTOFF_DAYS/7;save();toast('Defaults restored');rerender();},
  wipeYes(){db=fresh();save();ui.confirm=null;toast('All data deleted');go('#/');},
 };
 document.addEventListener('click',e=>{
@@ -702,18 +803,35 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
  if(e.target.id==='search'){ui.q=e.target.value;$('#list').innerHTML=listHTML();}
  else if(e.target.id==='importText'&&ui.sheet)ui.sheet.text=e.target.value;
+ else if(e.target.id==='fLmp'||e.target.id==='fEdc')gaFormSync();
 });
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='fPreg'||id==='dmLmp'||id==='dmUsg'||id==='fLmp'||id==='fEdc')gaFormSync();});
+/* new/edit form: show dating fields and live GA/EDC preview */
+function gaFormState(){const pr=$('#fPreg');if(!pr)return null;const usg=!!($('#dmUsg')&&$('#dmUsg').checked);
+ const s=(usg?$('#fEdc'):$('#fLmp')).value.trim();return {pregnant:pr.checked,method:usg?'usg':'lmp',s};}
+function gaFormSync(){const st=gaFormState();if(!st)return;
+ $('#datingBox').hidden=!st.pregnant;$('#lmpField').hidden=st.method==='usg';$('#edcField').hidden=st.method!=='usg';
+ const inp=st.method==='usg'?$('#fEdc'):$('#fLmp'),pv=st.method==='usg'?$('#edcPrev'):$('#lmpPrev');
+ $('#fLmp').classList.remove('bad');$('#fEdc').classList.remove('bad');
+ let txt='',cls='gaprev muted';
+ if(!st.s)txt=st.method==='usg'?'Enter the EDC from the ultrasound report. Leave blank if not known.':'Leave blank if not known (FHR & contractions will be shown).';
+ else{const er=gaValidate(st.method,st.s,gaToday());
+  if(er){txt=er;cls='gaprev err';inp.classList.add('bad');}
+  else{const d={method:st.method,lmp:st.method==='lmp'?st.s:null,edc:st.method==='usg'?st.s:null};const days=gaDays(d,gaToday()),tag=gaTag(days);
+   txt='GA '+gaFmt(days)+(tag?' · '+tag:'')+' · EDC '+gaFmtDate(gaEdc(d));
+   if(days<cutW()*7)txt+=' · below '+cutW()+' wks: FHR & contractions not tracked';cls='gaprev';}}
+ pv.className=cls;pv.textContent=txt;}
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.form;
  if(f==='order'){const i=$('#orderText');const t=i.value.trim();if(!t){i.focus();return;}const p=cur();p.orders.push({id:uid(),text:t.slice(0,500),createdAt:Date.now(),doneAt:null});touch(p);save();ui.focusOrder=true;rerender();}
  else if(f==='obs')saveObs(e.target);
  else if(f==='patient')savePatient(e.target);
  else if(f==='settings')saveSettings(e.target);
 });
-function saveObs(form){const s=ui.sheet,p=getP(s.pid);const fd=new FormData(form);const vals={},errs={},o={};
+function saveObs(form){const s=ui.sheet,p=getP(s.pid);const fd=new FormData(form);const vals={},errs={},o={};const rel=relP(p);
  for(const [k,v] of fd.entries())vals[k]=String(v).trim();
  const t=fromInp(vals.t);if(!isFinite(t))errs.t='Enter the time.';else if(t>Date.now()+5*MIN)errs.t='Time is in the future.';
  let any=false;
- for(const k of ['fhr','pr','sbp','dbp','ctx','dur']){const v=vals[k];if(v==null||v==='')continue;any=true;
+ for(const k of visKeys(rel)){const v=vals[k];if(v==null||v==='')continue;any=true;
   if(!/^\d+(\.\d+)?$/.test(v)){errs[k]='Numbers only.';continue;}
   const n=+v,[lo,hi,lab]=RANGES[k];if(n<lo||n>hi){errs[k]=lab+' should be '+lo+'–'+hi+'.';continue;}
   if(k==='ctx'&&n!==Math.floor(n)){errs[k]='Whole number.';continue;}
@@ -721,31 +839,41 @@ function saveObs(form){const s=ui.sheet,p=getP(s.pid);const fd=new FormData(form
  if(!any)errs.all='Enter at least one value.';
  if(o.sbp!=null&&o.dbp!=null&&o.dbp>=o.sbp)errs.dbp='Diastolic should be lower than systolic.';
  if(Object.keys(errs).length){s.vals=vals;s.errs=errs;renderSheet();const first=$('#sheet input.bad');if(first)first.focus();return;}
- if(s.oid){const ex=p.obs.find(x=>x.id===s.oid);for(const k of ['fhr','pr','sbp','dbp','ctx','dur'])delete ex[k];Object.assign(ex,o,{t});}
+ if(s.oid){const ex=p.obs.find(x=>x.id===s.oid);for(const k of visKeys(rel))delete ex[k];Object.assign(ex,o,{t});} // hidden FHR/ctx values are kept
  else p.obs.push(Object.assign({id:uid(),t},o));
  touch(p);save();closeSheet();toast(s.oid?'Observation updated':'Observation saved');rerender();
- const f=obsFlags(Object.assign({},o));if(f.length)setTimeout(()=>toast('Flag: '+f.map(x=>x.t).join('; ')),50);}
+ const f=obsFlags(Object.assign({},o),rel);if(f.length)setTimeout(()=>toast('Flag: '+f.map(x=>x.t).join('; ')),50);}
 function savePatient(form){const fd=new FormData(form),v={};for(const [k,x] of fd.entries())v[k]=String(x);const errs={};
  const name=v.name.trim().replace(/\s+/g,' ');if(!name)errs.name='Name is required.';
  let age=null;if(v.age.trim()){if(!/^\d{1,2}$/.test(v.age.trim())||+v.age<10||+v.age>65)errs.age='Enter age in years (10–65).';else age=+v.age;}
  const adm=fromInp(v.admittedAt);if(!isFinite(adm))errs.adm='Enter admission time.';else if(adm>Date.now()+5*MIN)errs.adm='Admission time is in the future.';
  const p=ui.editId?getP(ui.editId):null;
  if(p&&isFinite(adm)&&p.shifts.length&&adm>p.shifts[0].at)errs.adm='Admission is after the first shift ('+fmtT(p.shifts[0].at)+').';
- if(Object.keys(errs).length){ui.errs=errs;const keep={name:v.name,age:v.age,unit:v.unit,dx:v.diagnosis,adm:v.admittedAt};render();
-  $('#fName').value=keep.name;$('#fAge').value=keep.age;$('#fUnit').value=keep.unit;$('#fDx').value=keep.dx;$('#fAdm').value=keep.adm;return;}
- if(p){const oldAdm=p.admittedAt;Object.assign(p,{name,age,unit:v.unit.trim(),diagnosis:v.diagnosis.trim(),admittedAt:adm});if(!p.shifts.length&&p.sectionSince===oldAdm)p.sectionSince=adm;touch(p);save();toast('Saved');go('#/p/'+encodeURIComponent(p.id));}
- else{const np={id:uid(),name,age,unit:v.unit.trim(),diagnosis:v.diagnosis.trim(),admittedAt:adm,stage:ui.newStage,sectionSince:adm,shifts:[],orders:[],obs:[],createdAt:Date.now()};
+ const pregnant=fd.has('pregnant'),method=v.dmethod==='usg'?'usg':'lmp',ds=String((method==='usg'?v.edc:v.lmp)||'').trim();
+ let dating={method,lmp:null,edc:null};const dErr=ds?gaValidate(method,ds,gaToday()):'';
+ if(ds&&!dErr)dating[method==='usg'?'edc':'lmp']=ds;
+ if(pregnant&&dErr)errs.dating=dErr;
+ if(!pregnant&&(!ds||dErr)&&p)dating=fixDating(p.dating); // toggled off: keep earlier dating untouched
+ if(Object.keys(errs).length){ui.errs=errs;const keep={name:v.name,age:v.age,unit:v.unit,dx:v.diagnosis,adm:v.admittedAt,lmp:v.lmp||'',edc:v.edc||''};render();
+  $('#fName').value=keep.name;$('#fAge').value=keep.age;$('#fUnit').value=keep.unit;$('#fDx').value=keep.dx;$('#fAdm').value=keep.adm;
+  $('#fPreg').checked=pregnant;$('#dmUsg').checked=method==='usg';$('#dmLmp').checked=method!=='usg';$('#fLmp').value=keep.lmp;$('#fEdc').value=keep.edc;gaFormSync();
+  if(errs.dating&&!errs.name)(method==='usg'?$('#fEdc'):$('#fLmp')).focus();return;}
+ if(p){const oldAdm=p.admittedAt;Object.assign(p,{name,age,unit:v.unit.trim(),diagnosis:v.diagnosis.trim(),admittedAt:adm,pregnant,dating});if(!p.shifts.length&&p.sectionSince===oldAdm)p.sectionSince=adm;touch(p);save();toast('Saved');go('#/p/'+encodeURIComponent(p.id));}
+ else{const np={id:uid(),name,age,unit:v.unit.trim(),diagnosis:v.diagnosis.trim(),admittedAt:adm,stage:ui.newStage,sectionSince:adm,pregnant,dating,shifts:[],orders:[],obs:[],createdAt:Date.now()};
   db.patients.push(np);save();ui.tab=np.stage;toast('Patient added to Stage '+np.stage);go('#/p/'+encodeURIComponent(np.id));}}
-function saveSettings(form){const fd=new FormData(form);const out={s1:{},s2:{}};let bad='';
- for(const [k,v] of fd.entries()){const [s,p]=k.split('_');const n=+String(v).trim();if(!/^\d+$/.test(String(v).trim())||n<1||n>1440){bad='Each interval must be a whole number of minutes (1–1440).';}else out[s][p]=n;}
- if(bad){ui.errs={set:bad};rerender();return;}
- db.settings.intervals=out;save();ui.errs={};toast('Settings saved');rerender();}
+function saveSettings(form){const fd=new FormData(form);const out={s1:{},s2:{}};let bad='',badCut='',cut=cutW();
+ for(const [k,v] of fd.entries()){
+  if(k==='gaCutoff'){const t=String(v).trim(),n=+t;if(!/^\d+$/.test(t)||n<12||n>40)badCut='FHR & contractions from (weeks) must be a whole number 12–40.';else cut=n;continue;}
+  const [s,p]=k.split('_');const n=+String(v).trim();if(!/^\d+$/.test(String(v).trim())||n<1||n>1440){bad='Each interval must be a whole number of minutes (1–1440).';}else out[s][p]=n;}
+ if(bad||badCut){ui.errs={set:[bad,badCut].filter(Boolean).join(' ')};rerender();return;}
+ db.settings.intervals=out;db.settings.gaCutoffWeeks=cut;save();ui.errs={};toast('Settings saved');rerender();}
 
 /* ---------- live timers ---------- */
 function tickLive(){
  if(ui.view==='home'){const a=document.activeElement;if(!ui.confirm&&!(a&&a.id==='search'))rerender();return;}
  if(ui.view==='patient'){const p=cur();if(!p)return;
   const st=$('[data-live="stage"]');if(st)st.innerHTML=stageLive(p);
+  const gl=$('[data-live="ga"]');if(gl){const h=gaChips(p,true);if(gl.innerHTML!==h){if(gl.dataset.rel!==undefined&&gl.dataset.rel!==String(relP(p))){rerender();return;}gl.innerHTML=h;}}
   const d=$('[data-live="due"]');if(d)d.innerHTML=dueHTML(p);}
 }
 window.addEventListener('hashchange',route);
