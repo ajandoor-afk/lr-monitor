@@ -751,7 +751,7 @@ const A={
  editobs(el){openSheet({type:'obs',pid:ui.pid,oid:el.dataset.oid});},
  closeSheet(){closeSheet();},
  share(){const p=cur();prepShare([p],p.name);},
- shareall(){const L=listFor(ui.tab);if(!L.length){toast('No patients in Stage '+ui.tab+' to share');return;}prepShare(L,'All Stage '+ui.tab+' ('+L.length+')');},
+ shareall(){const a=listFor(1),b=listFor(2),L=[...a,...b];if(!L.length){toast('No active patients to share');return;}prepShare(L,'All active patients ('+L.length+': Stage 1 '+a.length+', Stage 2 '+b.length+')');},
  shareSummary(){const s=ui.sheet;if(s&&s.summary)doShare(s.summary);},
  shareCode(){const s=ui.sheet;if(s&&s.full)doShare(s.full);},
  import(){openSheet({type:'import',text:''});},
