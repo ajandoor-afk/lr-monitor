@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#eef3f3;--card:#fff;--ink:#0c1a1b;--ink2:#46585a;--line:#cfdbdc;--teal:#0b6e73;--tealink:#fff;--teal2:#dcefef;--red:#c4161c;--redbg:#fde6e6;--amber:#a35200;--amberbg:#ffefd6;--green:#1c7a3a;--band:rgba(28,122,58,.11);--grid:#e2eaea;--s1:#0b6e73;--s2:#6a2fb0;--s2bg:#efe6fb;--s1bg:#dcefef;--info:#2b4f8a;--infobg:#e3ebf8;--shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.05)}
-@media (prefers-color-scheme:dark){:root{--bg:#0a1112;--card:#141f21;--ink:#eaf3f3;--ink2:#a2b6b8;--line:#2a3b3d;--teal:#36b3b8;--tealink:#04231f;--teal2:#123234;--red:#ff6b6b;--redbg:#3b1517;--amber:#ffb347;--amberbg:#3a2a10;--green:#62d68c;--band:rgba(98,214,140,.13);--grid:#213133;--s1:#36b3b8;--s2:#b78cf2;--s2bg:#2a1d3d;--s1bg:#123234;--info:#a9c3f0;--infobg:#1b2842;--shadow:none}}
+:root{--bg:#eef3f3;--card:#fff;--ink:#0c1a1b;--ink2:#46585a;--line:#cfdbdc;--teal:#0b6e73;--tealink:#fff;--teal2:#dcefef;--red:#c4161c;--redbg:#fde6e6;--amber:#a35200;--amberbg:#ffefd6;--green:#1c7a3a;--greenbg:#e2f4e8;--band:rgba(28,122,58,.11);--grid:#e2eaea;--s1:#0b6e73;--s2:#6a2fb0;--s2bg:#efe6fb;--s1bg:#dcefef;--info:#2b4f8a;--infobg:#e3ebf8;--shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1112;--card:#141f21;--ink:#eaf3f3;--ink2:#a2b6b8;--line:#2a3b3d;--teal:#36b3b8;--tealink:#04231f;--teal2:#123234;--red:#ff6b6b;--redbg:#3b1517;--amber:#ffb347;--amberbg:#3a2a10;--green:#62d68c;--greenbg:#12301d;--band:rgba(98,214,140,.13);--grid:#213133;--s1:#36b3b8;--s2:#b78cf2;--s2bg:#2a1d3d;--s1bg:#123234;--info:#a9c3f0;--infobg:#1b2842;--shadow:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.35;font-variant-numeric:tabular-nums}
@@ -57,6 +57,18 @@ label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:0 0 
 .pcard.lv-red{border-left-color:var(--red)}
 .pcard.lv-amber{border-left-color:var(--amber)}
 .pcard.lv-ok{border-left-color:var(--green)}
+.pcard.lv-none{border-left-color:var(--line)}
+.rag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;border-radius:999px;padding:3px 11px 3px 9px;border:1.5px solid currentColor;white-space:nowrap;line-height:1.35;letter-spacing:.1px}
+.rag::before{content:'';width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.rag.red{color:var(--red);background:var(--redbg)}
+.rag.amber{color:var(--amber);background:var(--amberbg)}
+.rag.green{color:var(--green);background:var(--greenbg)}
+.rag.none{color:var(--ink2);background:transparent;border:1.5px dashed var(--line)}
+.rag.none::before{background:transparent;border:1.5px solid currentColor;width:7px;height:7px}
+.ragrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.ragrow .flags{margin-top:0}
+.odot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--green)}
+.odot.red{background:var(--red)}.odot.amber{background:var(--amber)}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .row.sb{justify-content:space-between}
 .pname{font-size:19px;font-weight:750;word-break:break-word}
@@ -71,8 +83,6 @@ label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:0 0 
 .flag{font-size:13px;font-weight:700;border-radius:8px;padding:3px 8px;background:var(--redbg);color:var(--red)}
 .flag.amber{background:var(--amberbg);color:var(--amber)}
 .cardfoot{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px;font-size:14px;flex-wrap:wrap}
-.dueitem{font-weight:700}
-.dueitem.over{color:var(--red)}.dueitem.due{color:var(--amber)}.dueitem.soon{color:var(--amber)}.dueitem.ok{color:var(--ink2);font-weight:600}
 .since{color:var(--ink2)}
 .cardact{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
 .cardact button{flex:1}
@@ -89,13 +99,6 @@ label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:0 0 
 h3{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
 .hint{color:var(--ink2);font-weight:500;font-size:14px}
 .times{color:var(--ink2);font-size:14px;margin-top:8px}
-ul.due{list-style:none;margin:0;padding:0}
-ul.due li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)}
-ul.due li:first-child{border-top:none}
-ul.due .dl{font-weight:700}
-ul.due .dd{grid-column:1;color:var(--ink2);font-size:13px}
-ul.due .ds{grid-row:1/3;grid-column:2;align-self:center;font-weight:750;font-size:15px;text-align:right}
-ul.due li.over .ds{color:var(--red)}ul.due li.due .ds,ul.due li.soon .ds{color:var(--amber)}ul.due li.ok .ds{color:var(--green)}
 ul.list{list-style:none;margin:0;padding:0}
 .obs{padding:10px 0;border-top:1px solid var(--line)}
 .obs:first-child{border-top:none}
@@ -164,10 +167,6 @@ footer{text-align:center;color:var(--ink2);font-size:12px;padding:16px 0 6px}
 .seg{display:flex;gap:6px;margin-top:8px}
 .seg button{flex:1;font-size:14px}
 .seg button.on{background:var(--teal);color:var(--tealink);border-color:var(--teal)}
-.settbl{width:100%;border-collapse:collapse}
-.settbl th,.settbl td{padding:6px 4px;text-align:left}
-.settbl th{font-size:14px;color:var(--ink2)}
-.settbl input{max-width:110px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 80px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 pre.manual{white-space:pre-wrap;word-break:break-all}
@@ -218,8 +217,6 @@ label.segopt{flex:1;margin:0;position:relative;color:var(--ink)}
 (function(){
 const KEY='lrm.v1', BAK='lrm.v1.bak', BAD='lrm.v1.corrupt';
 const MIN=60000, HOUR=3600000, DAY=86400000, KEEP=7*DAY;
-const DEF={s1:{fhr:60,ctx:60,pr:60,bp:60},s2:{fhr:30,ctx:30,pr:30,bp:30}};
-const OLD_DEF=JSON.stringify({s1:{fhr:30,ctx:30,pr:60,bp:240},s2:{fhr:5,ctx:30,pr:15,bp:60}});
 const PARAMS=[['fhr','FHR','FHR'],['ctx','Contractions','Ctx'],['pr','PR','PR'],['bp','BP','BP']];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const RANGES={fhr:[50,240,'FHR'],pr:[30,200,'PR'],sbp:[50,250,'Systolic'],dbp:[30,150,'Diastolic'],ctx:[0,10,'Contractions'],dur:[0,120,'Duration']};
@@ -277,7 +274,7 @@ function fmtDur(ms){ms=Math.max(0,ms);const m=Math.floor(ms/MIN);if(m<60)return 
 function ago(t){const ms=Date.now()-t;return ms<MIN?'just now':fmtDur(ms)+' ago';}
 
 /* ---------- storage ---------- */
-function fresh(){return {patients:[],settings:{intervals:JSON.parse(JSON.stringify(DEF)),gaCutoffWeeks:GA_CUTOFF_DAYS/7},version:1};}
+function fresh(){return {patients:[],settings:{gaCutoffWeeks:GA_CUTOFF_DAYS/7},version:1};}
 function parseStore(s){const o=JSON.parse(s);if(!o||typeof o!=='object'||!Array.isArray(o.patients))throw new Error('bad store');return o;}
 function load(){
  let raw=null;try{raw=localStorage.getItem(KEY);}catch(e){}
@@ -292,10 +289,7 @@ function load(){
 }
 function normalize(){
  if(!db.settings||typeof db.settings!=='object')db.settings={};
- const iv=db.settings.intervals||{};const out={};
- for(const s of ['s1','s2']){out[s]={};for(const k of ['fhr','ctx','pr','bp']){const v=iv[s]&&+iv[s][k];out[s][k]=(v>0&&v<=1440)?v:DEF[s][k];}}
- if(JSON.stringify(out)===OLD_DEF)for(const s of ['s1','s2'])out[s]={...DEF[s]}; // hospital protocol (v2): untouched old defaults -> new defaults
- db.settings.intervals=out;db.version=1;
+ db.version=1; // legacy settings.intervals (timed reminders, removed in v4) is ignored if present
  const cw=+db.settings.gaCutoffWeeks;db.settings.gaCutoffWeeks=(Number.isInteger(cw)&&cw>=12&&cw<=40)?cw:GA_CUTOFF_DAYS/7;
  db.patients=db.patients.filter(p=>p&&typeof p==='object'&&p.id).map(fixP);
 }
@@ -357,27 +351,24 @@ function obsFlags(o,rel){const f=[];rel=rel!==false;
   if((s!=null&&s>=160)||(d!=null&&d>=110))f.push({k:'bp',lv:'red',t:'BP '+b+' severe'});
   else if((s!=null&&s>=140)||(d!=null&&d>=90))f.push({k:'bp',lv:'red',t:'BP '+b+' high'});
   else if(s!=null&&s<90)f.push({k:'bp',lv:'red',t:'BP '+b+' low'});}
- if(o.pr!=null){if(o.pr>120)f.push({k:'pr',lv:'red',t:'PR '+o.pr+' high'});else if(o.pr<50)f.push({k:'pr',lv:'red',t:'PR '+o.pr+' low'});else if(o.pr>100)f.push({k:'pr',lv:'amber',t:'PR '+o.pr});}
+ if(o.pr!=null){if(o.pr>120)f.push({k:'pr',lv:'red',t:'PR '+o.pr+' high'});else if(o.pr<50)f.push({k:'pr',lv:'red',t:'PR '+o.pr+' low'});else if(o.pr>100)f.push({k:'pr',lv:'amber',t:'PR '+o.pr+' high'});}
  if(rel&&o.ctx!=null&&o.ctx>5)f.push({k:'ctx',lv:'red',t:'Ctx '+o.ctx+'/10 min tachysystole'});
  return f;}
-function sortedObs(p){return [...p.obs].sort((a,b)=>b.t-a.t);}
-function lastWith(p,k){let best=null;for(const o of p.obs)if(has(o,k)&&(!best||o.t>best.t))best=o;return best;}
+function sortedObs(p){return p.obs.map((o,i)=>[o,i]).sort((a,b)=>b[0].t-a[0].t||b[1]-a[1]).map(x=>x[0]);} // same-minute ties: later entry first
+function lastWith(p,k){let best=null;for(const o of p.obs)if(has(o,k)&&(!best||o.t>=best.t))best=o;return best;}
 function latestFlags(p){const f=[],rel=relP(p);for(const [k] of pparams(p)){const o=lastWith(p,k);if(o)f.push(...obsFlags(o,rel).filter(x=>x.k===k));}return f;}
 function flagsHTML(f){return f.length?'<div class="flags">'+f.map(x=>`<span class="flag ${x.lv==='amber'?'amber':''}" data-flag="${x.lv}">${esc(x.t)}</span>`).join('')+'</div>':'';}
 
-/* ---------- obs due ---------- */
-function due(p,k,now){const iv=db.settings.intervals['s'+p.stage][k];const last=lastWith(p,k);
- const base=last?last.t:p.sectionSince;const dueAt=base+iv*MIN;return {k,iv,last,base,dueAt,over:now-dueAt};}
-function dueState(d){const o=d.over;
- if(o>=MIN)return {cls:'over',text:'Overdue by '+fmtDur(o)};
- if(o>=0)return {cls:'due',text:'Due now'};
- const left=Math.ceil(-o/MIN)*MIN;
- if(left<=5*MIN)return {cls:'soon',text:'Due in '+fmtDur(left)};
- return {cls:'ok',text:'Due in '+fmtDur(left)};}
-function mostUrgent(p,now){let best=null;for(const [k,,s] of pparams(p)){const d=due(p,k,now);if(!best||d.over>best.d.over)best={d,s};}
- const st=dueState(best.d);return {cls:st.cls,over:best.d.over,text:best.s+' '+st.text.charAt(0).toLowerCase()+st.text.slice(1)};}
-function urgency(p,now){const f=latestFlags(p);const r=f.filter(x=>x.lv==='red').length,a=f.length-r;
- return Math.max(-600,mostUrgent(p,now).over/MIN)+r*60+a*20;}
+/* ---------- vitals status (red / amber / green from latest readings; no timing) ---------- */
+const RAG={red:{rank:0,label:'Red'},amber:{rank:1,label:'Amber'},green:{rank:2,label:'Green'},none:{rank:3,label:'No readings yet'}};
+function lastObsT(p){const vo=visObs(p,relP(p));return vo.length?Math.max(...vo.map(o=>o.t)):null;}
+function status(p){const vo=visObs(p,relP(p));if(!vo.length)return {lv:'none',f:[],...RAG.none};
+ const f=latestFlags(p);const red=f.filter(x=>x.lv==='red'),amb=f.filter(x=>x.lv==='amber');
+ const lv=red.length?'red':amb.length?'amber':'green';return {lv,f:[...red,...amb],...RAG[lv]};}
+function statusText(p){const st=status(p);return 'Status: '+st.label+(st.f.length?' ('+st.f.map(x=>x.t).join('; ')+')':'');}
+function ragPill(st){return `<span class="rag ${st.lv}" data-status="${st.lv}">${esc(st.label)}</span>`;}
+function statusHTML(p){const st=status(p);
+ return `<div class="ragrow" data-ragrow="${st.lv}">${ragPill(st)}${st.f.map(x=>`<span class="flag ${x.lv==='amber'?'amber':''}" data-flag="${x.lv}">${esc(x.t)}</span>`).join('')}</div>`;}
 function stageChip(p,big){const s=p.stage;const txt=(p.dischargedAt||big)?'Stage '+s:'Stage '+s+' · '+fmtDur(Date.now()-p.sectionSince);
  return `<span class="stage s${s}${big?' big':''}" data-stagechip="${s}">${esc(txt)}</span>`;}
 
@@ -396,8 +387,8 @@ const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height=
 
 function listFor(tab){
  if(tab==='d')return db.patients.filter(p=>p.dischargedAt).sort((a,b)=>b.dischargedAt-a.dischargedAt);
- const now=Date.now();
- return db.patients.filter(p=>!p.dischargedAt&&p.stage===tab).map(p=>[urgency(p,now),p]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+ return db.patients.filter(p=>!p.dischargedAt&&p.stage===tab).map(p=>{const lt=lastObsT(p);return [status(p).rank,lt!=null?lt:p.admittedAt,p];})
+  .sort((a,b)=>a[0]-b[0]||b[1]-a[1]).map(x=>x[2]);
 }
 function renderHome(){
  const t=ui.tab,c1=listFor(1).length,c2=listFor(2).length,cd=listFor('d').length;
@@ -426,15 +417,13 @@ function listHTML(){
  return L.map(p=>t==='d'?dischCard(p):activeCard(p)).join('');
 }
 function activeCard(p){
- const now=Date.now(),f=latestFlags(p),mu=mostUrgent(p,now);
- const red=f.some(x=>x.lv==='red')||mu.cls==='over';const amber=f.length||mu.cls==='due'||mu.cls==='soon';
- const vo=visObs(p,relP(p));const last=vo.length?Math.max(...vo.map(o=>o.t)):null;
+ const st=status(p),last=lastObsT(p);
  const other=p.stage===1?2:1;const ck='shift:'+p.id;
- let h=`<div class="card pcard ${red?'lv-red':amber?'lv-amber':'lv-ok'}" data-act="open" data-id="${esc(p.id)}" data-pcard="${esc(p.name)}">
+ let h=`<div class="card pcard lv-${st.lv==='green'?'ok':st.lv}" data-status="${st.lv}" data-act="open" data-id="${esc(p.id)}" data-pcard="${esc(p.name)}">
  <div class="row sb"><span class="pname">${esc(p.name)}</span>${stageChip(p,false)}</div>
  <div class="meta">${metaLine(p)}</div>${gaChips(p,false)}${p.diagnosis?`<div class="dx">${esc(p.diagnosis.split('\n')[0])}</div>`:''}
- ${flagsHTML(f)}
- <div class="cardfoot"><span class="dueitem ${mu.cls}" data-due="${mu.cls}">${esc(mu.text)}</span><span class="since">${last?'Last obs '+ago(last):'No obs yet'}</span></div>`;
+ ${statusHTML(p)}
+ <div class="cardfoot"><span class="since" data-since>${last?'Last obs '+ago(last):'Admitted '+fmtT(p.admittedAt)}</span></div>`;
  if(ui.confirm===ck)h+=shiftConfirm(p);
  else h+=`<div class="cardact"><button class="small" data-act="cfm" data-v="${esc(ck)}" data-shiftbtn="${other}">Shift to Stage ${other} →</button></div>`;
  return h+'</div>';
@@ -447,7 +436,7 @@ function dischCard(p){
  return `<div class="card pcard" data-act="open" data-id="${esc(p.id)}" data-pcard="${esc(p.name)}">
  <div class="row sb"><span class="pname">${esc(p.name)}</span>${stageChip(p,false)}</div>
  <div class="meta">${metaLine(p)}</div>${gaChips(p,false)}
- <div class="cardfoot"><span class="since">Discharged ${fmtT(p.dischargedAt)}</span><span class="dueitem ok" data-daysleft>Auto-deletes in ${daysLeft(p)}</span></div></div>`;
+ <div class="cardfoot"><span class="since">Discharged ${fmtT(p.dischargedAt)}</span><span class="since" data-daysleft>Auto-deletes in ${daysLeft(p)}</span></div></div>`;
 }
 function metaLine(p){return [p.age!=null&&p.age!==''?esc(p.age)+' y':'',p.unit?esc(p.unit):''].filter(Boolean).join(' · ')||'&nbsp;';}
 
@@ -456,13 +445,13 @@ function renderPatient(){
  let h=`<header class="top"><button class="back" data-act="home">‹ Patients</button><div class="toptitle">${esc(p.name)}</div><span style="width:70px"></span></header>`;
  if(ro)h+=`<div class="banner info">Discharged ${fmtT(p.dischargedAt)} · read-only · auto-deletes in ${daysLeft(p)}.</div>`;
  h+=`<section class="card"><div class="pname" id="pName">${esc(p.name)}</div><div class="meta">${metaLine(p)}</div>
+ <div data-live="status">${statusHTML(p)}</div>
  <div data-live="ga" data-rel="${relP(p)}">${gaChips(p,true)}</div>
  ${p.diagnosis?`<div class="dx">${esc(p.diagnosis)}</div>`:''}
  <div data-live="stage">${stageLive(p)}</div>
  <div class="times">Admitted ${fmtT(p.admittedAt)}${p.shifts.map(s=>' · '+esc(s.to)+' '+fmtT(s.at)).join('')}</div>`;
  if(!ro){h+=ui.confirm==='shift:'+p.id?shiftConfirm(p):`<div class="cardact"><button data-act="cfm" data-v="shift:${esc(p.id)}" id="btnShift">Shift to Stage ${other} →</button></div>`;}
- h+=`<div data-live="flags">${flagsHTML(latestFlags(p))}</div>${hiddenNote(p)}</section>`;
- if(!ro)h+=`<section class="card"><h3>Obs due <span class="hint">Stage ${p.stage} intervals</span></h3><div data-live="due">${dueHTML(p)}</div></section>`;
+ h+=`${hiddenNote(p)}</section>`;
  h+=`<section class="card"><h3>Chart</h3><div id="chartBox">${chartHTML(p)}</div></section>`;
  h+=`<section class="card"><h3>Observations <span class="hint">${visObs(p,relP(p)).length}</span></h3>${obsListHTML(p,ro)}</section>`;
  h+=`<section class="card"><h3>Orders <span class="hint">${p.orders.filter(o=>!o.doneAt).length} pending</span></h3>${ordersHTML(p,ro)}</section>`;
@@ -478,10 +467,6 @@ function renderPatient(){
  if(!ro)h+=`<div class="stickybar"><button class="primary" data-act="addobs" id="btnAddObs">+ Add observation</button></div>`;
  return h+FOOT;
 }
-function dueHTML(p){const now=Date.now();
- return '<ul class="due">'+pparams(p).map(([k,l])=>{const d=due(p,k,now),st=dueState(d);
-  const last=d.last?'last '+fmtT(d.last.t)+' ('+ago(d.last.t)+')':'none yet, counted from '+fmtT(d.base);
-  return `<li class="${st.cls}" data-due-k="${k}" data-due-cls="${st.cls}"><span class="dl">${l}</span><span class="dd">every ${d.iv} min · ${last}</span><span class="ds">${esc(st.text)}</span></li>`;}).join('')+'</ul>';}
 function stageLive(p){return '<div class="row" style="margin-top:10px">'+stageChip(p,true).replace('stage s'+p.stage+' big','stage s'+p.stage+' big" style="margin-top:0')+(p.dischargedAt?'':`<span class="elapsed" style="font-weight:650">in Stage ${p.stage} for ${fmtDur(Date.now()-p.sectionSince)}</span>`)+'</div>';}
 function vs(k,v){return `<span class="v ${lv(k,v)}">${v}</span>`;}
 function obsValsHTML(o,rel){const a=[];rel=rel!==false;
@@ -493,7 +478,8 @@ function obsValsHTML(o,rel){const a=[];rel=rel!==false;
 function obsListHTML(p,ro){const rel=relP(p);const L=sortedObs({obs:visObs(p,rel)});
  if(!L.length)return '<div class="empty" style="padding:14px">No observations yet.</div>';
  return '<ul class="list">'+L.map(o=>{const ck='delobs:'+o.id;
-  let h=`<li class="obs" data-obs="${esc(o.id)}"><div class="ot">${fmtT(o.t)}</div><div class="ov">${obsValsHTML(o,rel)}</div>${flagsHTML(obsFlags(o,rel))}`;
+  const of=obsFlags(o,rel),ol=of.some(x=>x.lv==='red')?'red':of.length?'amber':'green';
+  let h=`<li class="obs" data-obs="${esc(o.id)}" data-obslv="${ol}"><div class="ot"><span class="odot ${ol}" role="img" aria-label="${RAG[ol].label}"></span>${fmtT(o.t)}</div><div class="ov">${obsValsHTML(o,rel)}</div>${flagsHTML(of)}`;
   if(!ro){h+=ui.confirm===ck?`<div class="cfm red"><div class="q">Delete this observation?</div><div class="btns"><button class="dangerfill" data-act="delObsYes" data-oid="${esc(o.id)}">Yes, delete</button><button data-act="cfmNo">No</button></div></div>`
    :`<div class="oa"><button class="small" data-act="editobs" data-oid="${esc(o.id)}">Edit</button><button class="small danger" data-act="cfm" data-v="${esc(ck)}">Delete</button></div>`;}
   return h+'</li>';}).join('')+'</ul>';}
@@ -533,12 +519,9 @@ function renderEdit(){
  return h;
 }
 function renderSettings(){
- const iv=db.settings.intervals;const row=(k,l)=>`<tr><td>${l}</td><td><input name="s1_${k}" inputmode="numeric" pattern="[0-9]*" value="${iv.s1[k]}" aria-label="Stage 1 ${l}"></td><td><input name="s2_${k}" inputmode="numeric" pattern="[0-9]*" value="${iv.s2[k]}" aria-label="Stage 2 ${l}"></td></tr>`;
  let h=`<header class="top"><button class="back" data-act="home">‹ Patients</button><div class="toptitle">Settings</div><span style="width:70px"></span></header>
- <form class="card" data-form="settings" novalidate><h3>Observation intervals (minutes)</h3>
- <div class="note"><b>Set these to your unit protocol.</b> Obs-due reminders use the interval for the section the patient is in.</div>
- <table class="settbl"><tr><th></th><th>Stage 1</th><th>Stage 2</th></tr>${row('fhr','FHR')}${row('ctx','Contractions')}${row('pr','PR')}${row('bp','BP')}</table>
- <div class="field" style="margin-top:14px"><label for="sGaCut">FHR &amp; contractions from (weeks)</label><input id="sGaCut" name="gaCutoff" inputmode="numeric" pattern="[0-9]*" value="${cutW()}" style="max-width:110px"><div class="hint" style="margin-top:4px">Below this gestational age, FHR and contractions are not asked for, due or flagged (12–40). Patients with no LMP/EDC entered always show them.</div></div>
+ <form class="card" data-form="settings" novalidate><h3>Gestational age</h3>
+ <div class="field"><label for="sGaCut">FHR &amp; contractions from (weeks)</label><input id="sGaCut" name="gaCutoff" inputmode="numeric" pattern="[0-9]*" value="${cutW()}" style="max-width:110px"><div class="hint" style="margin-top:4px">Below this gestational age, FHR and contractions are not asked for, shown or flagged (12–40). Patients with no LMP/EDC entered always show them.</div></div>
  <div class="ferr" id="setErr">${esc((ui.errs&&ui.errs.set)||'')}</div>
  <div class="btnrow" style="margin-top:10px"><button type="button" data-act="resetSet">Reset defaults</button><button type="submit" class="primary" id="btnSaveSet">Save</button></div></form>
  <section class="card"><h3>Data</h3><div class="hint" style="margin-bottom:10px">All records are kept only in this phone's browser storage. Discharged patients are deleted 7 days after discharge.</div>`;
@@ -671,6 +654,7 @@ function patientText(p){const now=Date.now(),L=[];
  L.push('Section: Stage '+p.stage+(p.dischargedAt?'':' (for '+fmtDur(now-p.sectionSince)+')'));
  if(p.shifts.length)L.push('Shifts: '+p.shifts.map(s=>s.to+' at '+fmtD(s.at)).join('; '));
  if(p.dischargedAt)L.push('Discharged: '+fmtD(p.dischargedAt));
+ L.push(statusText(p));
  const pend=p.orders.filter(o=>!o.doneAt).sort((a,b)=>a.createdAt-b.createdAt),done=p.orders.filter(o=>o.doneAt).sort((a,b)=>a.doneAt-b.doneAt);
  L.push('Pending orders:'+(pend.length?'':' none'));pend.forEach(o=>L.push('- '+o.text+' (ordered '+fmtD(o.createdAt)+')'));
  L.push('Done orders:'+(done.length?'':' none'));done.forEach(o=>L.push('- '+o.text+' (done '+fmtD(o.doneAt)+')'));
@@ -788,7 +772,7 @@ const A={
    n++;}
   save();closeSheet();toast('Imported '+n+' patient'+(n>1?'s':''));
   ui.tab=s.items[0].p.stage;if(n===1)go('#/p/'+encodeURIComponent(lastId));else{ui.tab=s.items[0].p.stage;go('#/');rerender();}},
- resetSet(){db.settings.intervals=JSON.parse(JSON.stringify(DEF));db.settings.gaCutoffWeeks=GA_CUTOFF_DAYS/7;save();toast('Defaults restored');rerender();},
+ resetSet(){db.settings.gaCutoffWeeks=GA_CUTOFF_DAYS/7;save();toast('Defaults restored');rerender();},
  wipeYes(){db=fresh();save();ui.confirm=null;toast('All data deleted');go('#/');},
 };
 document.addEventListener('click',e=>{
@@ -861,12 +845,10 @@ function savePatient(form){const fd=new FormData(form),v={};for(const [k,x] of f
  if(p){const oldAdm=p.admittedAt;Object.assign(p,{name,age,unit:v.unit.trim(),diagnosis:v.diagnosis.trim(),admittedAt:adm,pregnant,dating});if(!p.shifts.length&&p.sectionSince===oldAdm)p.sectionSince=adm;touch(p);save();toast('Saved');go('#/p/'+encodeURIComponent(p.id));}
  else{const np={id:uid(),name,age,unit:v.unit.trim(),diagnosis:v.diagnosis.trim(),admittedAt:adm,stage:ui.newStage,sectionSince:adm,pregnant,dating,shifts:[],orders:[],obs:[],createdAt:Date.now()};
   db.patients.push(np);save();ui.tab=np.stage;toast('Patient added to Stage '+np.stage);go('#/p/'+encodeURIComponent(np.id));}}
-function saveSettings(form){const fd=new FormData(form);const out={s1:{},s2:{}};let bad='',badCut='',cut=cutW();
- for(const [k,v] of fd.entries()){
-  if(k==='gaCutoff'){const t=String(v).trim(),n=+t;if(!/^\d+$/.test(t)||n<12||n>40)badCut='FHR & contractions from (weeks) must be a whole number 12–40.';else cut=n;continue;}
-  const [s,p]=k.split('_');const n=+String(v).trim();if(!/^\d+$/.test(String(v).trim())||n<1||n>1440){bad='Each interval must be a whole number of minutes (1–1440).';}else out[s][p]=n;}
- if(bad||badCut){ui.errs={set:[bad,badCut].filter(Boolean).join(' ')};rerender();return;}
- db.settings.intervals=out;db.settings.gaCutoffWeeks=cut;save();ui.errs={};toast('Settings saved');rerender();}
+function saveSettings(form){const fd=new FormData(form);let badCut='',cut=cutW();
+ const t=String(fd.get('gaCutoff')||'').trim(),n=+t;if(!/^\d+$/.test(t)||n<12||n>40)badCut='FHR & contractions from (weeks) must be a whole number 12–40.';else cut=n;
+ if(badCut){ui.errs={set:badCut};rerender();return;}
+ db.settings.gaCutoffWeeks=cut;save();ui.errs={};toast('Settings saved');rerender();}
 
 /* ---------- live timers ---------- */
 function tickLive(){
@@ -874,7 +856,7 @@ function tickLive(){
  if(ui.view==='patient'){const p=cur();if(!p)return;
   const st=$('[data-live="stage"]');if(st)st.innerHTML=stageLive(p);
   const gl=$('[data-live="ga"]');if(gl){const h=gaChips(p,true);if(gl.innerHTML!==h){if(gl.dataset.rel!==undefined&&gl.dataset.rel!==String(relP(p))){rerender();return;}gl.innerHTML=h;}}
-  const d=$('[data-live="due"]');if(d)d.innerHTML=dueHTML(p);}
+  const sl=$('[data-live="status"]');if(sl){const h=statusHTML(p);if(sl.innerHTML!==h)sl.innerHTML=h;}}
 }
 window.addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(autoDelete()&&ui.view!=='home'&&!getP(ui.pid))go('#/');tickLive();}});
